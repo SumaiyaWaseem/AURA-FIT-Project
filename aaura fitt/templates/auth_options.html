@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0; background: #000; color: white; font-family: 'Poppins', sans-serif;
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            background-image: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url("/static/images/image/slide1.jpg.jpeg");
+            background-size: cover;
+        }
+        .option-card {
+            background: rgba(15, 15, 15, 0.95); border: 1px solid #4CAF50;
+            padding: 40px; border-radius: 20px; text-align: center; width: 380px;
+            backdrop-filter: blur(10px);
+        }
+        .btn {
+            display: block; padding: 15px; margin: 15px 0; border-radius: 30px;
+            text-decoration: none; font-weight: bold; transition: 0.3s; text-transform: uppercase;
+        }
+        .btn-green { background: #4CAF50; color: white; box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4); }
+        .btn-outline { border: 2px solid #4CAF50; color: #4CAF50; }
+        .btn:hover { transform: translateY(-3px); opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="option-card">
+        <h2 style="color: #4CAF50; letter-spacing: 2px;">AURAFIT ACCESS</h2>
+        <p style="color: #ccc;">Aapne abhi tak login nahi kiya. Modules access karne ke liye option choose karein:</p>
+        
+        <a href="/login" class="btn btn-outline">Log In to Account</a>
+        <p style="color: #555; margin: 5px 0;">— OR —</p>
+        <a href="/signup" class="btn btn-green">Create New Account</a>
+        
+        <a href="/" style="color: #888; font-size: 0.8rem; text-decoration: none; margin-top: 20px; display: block;">Back to Home</a>
+    </div>
+</body>
+</html>

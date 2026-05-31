@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraFit | Professional Performance Lab</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000000;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            background-image: linear-gradient(rgba(0,0,0,0.92), rgba(0,0,0,0.92)), url("/static/images/image/slide1.jpg.jpeg");
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            color: #4CAF50;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .page-header p {
+            color: #aaaaaa;
+            font-size: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            border-left: 4px solid #4CAF50;
+            padding-left: 12px;
+        }
+
+        /* Goal Cards Grid */
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .goal-card {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #222222;
+            border-radius: 16px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .goal-card:hover, .goal-card.active {
+            border-color: #4CAF50;
+            transform: translateY(-4px);
+            background: rgba(76, 175, 80, 0.08);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.2);
+        }
+
+        .goal-card i {
+            font-size: 2.2rem;
+            color: #4CAF50;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .goal-card span {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Main Schedule Display Box */
+        .dynamic-schedule-box {
+            display: none;
+            background: rgba(10, 10, 10, 0.98);
+            border: 1px solid #1c1c1c;
+            border-radius: 24px;
+            padding: 35px;
+            margin-top: 30px;
+        }
+
+        .schedule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #222;
+            padding-bottom: 20px;
+            margin-bottom: 35px;
+        }
+
+        .schedule-header h2 {
+            margin: 0;
+            color: #4CAF50;
+            font-size: 1.6rem;
+        }
+
+        /* Week Tabs Navigation */
+        .week-navigation-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 15px;
+        }
+
+        .week-tab {
+            background: #111;
+            border: 1px solid #333;
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: #888;
+            font-weight: 600;
+            cursor: not-allowed;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .week-tab.unlocked {
+            cursor: pointer;
+            color: #fff;
+            border-color: #444;
+        }
+
+        .week-tab.active {
+            background: #4CAF50;
+            color: #fff;
+            border-color: #4CAF50;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .week-tab i.lock-icon {
+            font-size: 0.9rem;
+        }
+
+        /* Exercises Grid Layout */
+        .exercises-display-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            align-items: start;
+        }
+
+        .workout-exercise-card {
+            background: #111111;
+            border: 1px solid #222222;
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+        }
+
+        .exercise-meta h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.15rem;
+        }
+
+        .exercise-meta p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #888888;
+        }
+
+        /* Custom Checkbox wrapper for completion */
+        .completion-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.03);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #222;
+            margin-top: auto;
+        }
+
+        .completion-wrapper input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #4CAF50;
+            cursor: pointer;
+        }
+
+        .completion-wrapper label {
+            font-size: 0.85rem;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        /* FIX: Upgraded Video Container for Full Vertical/Portrait Fit */
+        .exercise-video-wrapper {
+            width: 100%;
+            height: 420px; /* Increased height to easily handle the 3-split format */
+            background: #050505;
+            border-radius: 12px;
+            border: 1px solid #1a1a1a;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .exercise-video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Prevents cropping and fits entire content properly */
+            background: #000000;
+        }
+
+        /* Action/Submit Button for Next Week Unlock */
+        .unlock-next-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 35px auto 0 auto;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .unlock-next-btn:disabled {
+            background: #222;
+            color: #555;
+            cursor: not-allowed;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="page-header">
+            <h1>AURA FIT WORKOUT LAB</h1>
+            <p>Select your fitness goal to unlock your customized step-by-step training system.</p>
+        </div>
+
+        <div class="section-title">Step 1: Choose Your Fitness Goal</div>
+        <div class="goal-grid">
+            <div class="goal-card" onclick="initializeWorkoutPlan('chest', this)">
+                <i class="fas fa-child-muscle"></i>
+                <span>Chest Labs</span>
+            </div>
+            <div class="goal-card" onclick="initializeWorkoutPlan('shoulders', this)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Shoulders</span>
+            </div>
+            <div class="goal-card" onclick="initializeWorkoutPlan('back', this)">
+                <i class="fas fa-cubes"></i>
+                <span>Back Muscles</span>
+            </div>
+            <div class="goal-card" onclick="initializeWorkoutPlan('core', this)">
+                <i class="fas fa-person-running"></i>
+                <span>Core / Abs</span>
+            </div>
+            <div class="goal-card" onclick="initializeWorkoutPlan('legs', this)">
+                <i class="fas fa-shoe-prints"></i>
+                <span>Legs & Thighs</span>
+            </div>
+        </div>
+
+        <div id="workoutScheduleBox" class="dynamic-schedule-box">
+            
+            <div class="schedule-header">
+                <h2 id="dynamicGoalTitle">TRAINING PLAN</h2>
+                <span style="background: linear-gradient(135deg, #4CAF50, #2E7D32); padding: 6px 18px; border-radius: 30px; font-size: 0.85rem; font-weight: 700;">PROGRESSIVE TRACKING</span>
+            </div>
+
+            <div class="week-navigation-tabs">
+                <div id="tab-week1" class="week-tab unlocked active" onclick="switchWeekTab(1)">
+                    <i class="fas fa-unlock-alt"></i> Week 1
+                </div>
+                <div id="tab-week2" class="week-tab" onclick="switchWeekTab(2)">
+                    <i id="lock-week2" class="lock-icon fas fa-lock"></i> Week 2
+                </div>
+                <div id="tab-week3" class="week-tab" onclick="switchWeekTab(3)">
+                    <i id="lock-week3" class="lock-icon fas fa-lock"></i> Week 3
+                </div>
+                <div id="tab-week4" class="week-tab" onclick="switchWeekTab(4)">
+                    <i id="lock-week4" class="lock-icon fas fa-lock"></i> Week 4
+                </div>
+            </div>
+
+            <div id="exercisesContainer" class="exercises-display-grid">
+                </div>
+
+            <button id="nextWeekActionBtn" class="unlock-next-btn" onclick="processWeekCompletion()" disabled>
+                Complete All Exercises To Unlock Next Week
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+        const auraWorkoutDatabase = {
+            chest: {
+                heading: "CHEST SCULPTING & POWER PLAN",
+                1: [{ name: "Incline Bench Dumbbell Press", metrics: "3 Sets x 12 Reps", file: "chest_ex1.mp4" }],
+                2: [{ name: "Flat Barbell Bench Press", metrics: "4 Sets x 10 Reps", file: "chest_ex2.mp4" }],
+                3: [{ name: "Decline Cable Chest Flyes", metrics: "4 Sets x 12 Reps", file: "chest_ex3.mp4" }],
+                4: [{ name: "Weighted Decline Pushups", metrics: "3 Sets x Failure", file: "chest_ex4.mp4" }]
+            },
+            shoulders: {
+                heading: "SHOULDER WIDTH & 3D DELTS PLAN",
+                1: [{ name: "Seated Dumbbell Overhead Press", metrics: "3 Sets x 12 Reps", file: "shoulder_ex1.mp4" }],
+                2: [{ name: "Dumbbell Lateral Raises", metrics: "4 Sets x 15 Reps", file: "shoulder_ex2.mp4" }],
+                3: [{ name: "Barbell Overhead Military Press", metrics: "4 Sets x 8 Reps", file: "shoulder_ex3.mp4" }],
+                4: [{ name: "Rear Delt Dumbbell Flyes", metrics: "4 Sets x 12 Reps", file: "shoulder_ex4.mp4" }]
+            },
+            back: {
+                heading: "V-TAPER WIDE BACK ATHLETIC PLAN",
+                1: [
+                    { name: "Bodyweight Inverted Rows", metrics: "3 Sets x 12 Reps", file: "back_ex1.mp4" },
+                    { name: "Dumbbell Single Arm Rows", metrics: "4 Sets x 10 Reps", file: "back_ex2.mp4" }
+                ],
+                2: [{ name: "Assisted Pullups", metrics: "3 Sets x 10 Reps", file: "back_ex3.mp4" }],
+                3: [{ name: "Barbell Bent Over Rows", metrics: "4 Sets x 8 Reps", file: "back_ex4.mp4" }],
+                4: [
+                    { name: "Hyperextensions Lower Back", metrics: "3 Sets x 15 Reps", file: "back_ex5.mp4" },
+                    { name: "Deadlifts (Conventional)", metrics: "3 Sets x 6 Reps", file: "back_ex6.mp4" }
+                ]
+            },
+            core: {
+                heading: "6-PACK ABS SHRED & STABILITY PLAN",
+                1: [{ name: "Abdominal Bodyweight Crunches", metrics: "3 Sets x 20 Reps", file: "core_ex1.mp4" }],
+                2: [{ name: "Hanging Leg Core Raises", metrics: "4 Sets x 12 Reps", file: "core_ex2.mp4" }],
+                3: [{ name: "Advanced Weighted Ab Planks", metrics: "3 Sets x 60 Seconds", file: "core_ex3.mp4" }],
+                4: [{ name: "Advanced Weighted Ab Planks (Hard Core Focus)", metrics: "4 Sets x 60 Seconds", file: "core_ex3.mp4" }]
+            },
+            legs: {
+                heading: "LEGS QUADRICEPS & STRENGTH SYSTEM",
+                1: [{ name: "Barbell Back Squats (Deep)", metrics: "4 Sets x 10 Reps", file: "legs_ex1.mp4" }],
+                2: [{ name: "Dumbbell Goblet Squats", metrics: "3 Sets x 12 Reps", file: "legs_ex2.mp4" }],
+                3: [{ name: "Bulgarian Split Squats", metrics: "3 Sets x 10 Reps", file: "legs_ex3.mp4" }],
+                4: [{ name: "Dumbbell Romanian Deadlifts", metrics: "4 Sets x 12 Reps", file: "legs_ex4.mp4" }]
+            }
+        };
+
+        let activeGoal = '';
+        let activeWeek = 1;
+        let userProgress = { chest: 1, shoulders: 1, back: 1, core: 1, legs: 1 };
+
+        if(localStorage.getItem('aura_fitness_progress')) {
+            userProgress = JSON.parse(localStorage.getItem('aura_fitness_progress'));
+        }
+
+        function initializeWorkoutPlan(goalId, element) {
+            document.querySelectorAll('.goal-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+
+            activeGoal = goalId;
+            activeWeek = 1; 
+            
+            document.getElementById('dynamicGoalTitle').innerText = auraWorkoutDatabase[goalId].heading;
+            document.getElementById('workoutScheduleBox').style.display = 'block';
+
+            updateWeekTabsUI();
+            renderExercises();
+        }
+
+        function updateWeekTabsUI() {
+            let maxUnlockedWeek = userProgress[activeGoal] || 1;
+
+            for (let i = 1; i <= 4; i++) {
+                let tab = document.getElementById(`tab-week1`);
+                if(i > 1) tab = document.getElementById(`tab-week${i}`);
+                
+                let lockIcon = document.getElementById(`lock-week${i}`);
+
+                if (i <= maxUnlockedWeek) {
+                    tab.classList.add('unlocked');
+                    if(lockIcon) {
+                        lockIcon.className = "fas fa-unlock-alt";
+                    }
+                } else {
+                    tab.classList.remove('unlocked');
+                    if(lockIcon) {
+                        lockIcon.className = "fas fa-lock";
+                    }
+                }
+
+                if (i === activeWeek) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            }
+        }
+
+        function switchWeekTab(weekNum) {
+            let maxUnlockedWeek = userProgress[activeGoal] || 1;
+            if (weekNum > maxUnlockedWeek) {
+                alert("This week is locked! Complete previous weeks step-by-step to unlock it.");
+                return;
+            }
+            activeWeek = weekNum;
+            updateWeekTabsUI();
+            renderExercises();
+        }
+
+        function renderExercises() {
+            const exercisesList = auraWorkoutDatabase[activeGoal][activeWeek];
+            let html = '';
+
+            exercisesList.forEach((ex, index) => {
+                html += `
+                    <div class="workout-exercise-card">
+                        <div class="exercise-meta">
+                            <h3>${ex.name}</h3>
+                            <p><i class="fas fa-dumbbell" style="color:#4CAF50;"></i> ${ex.metrics}</p>
+                        </div>
+                        <div class="exercise-video-wrapper">
+                            <video controls preload="metadata" loop muted>
+                                <source src="/static/videos/${ex.file}" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="completion-wrapper">
+                            <input type="checkbox" id="ex-check-${index}" class="exercise-checkbox" onchange="validateProgressCheckboxes()">
+                            <label for="ex-check-${index}">Mark exercise as completed</label>
+                        </div>
+                    </div>`;
+            });
+
+            document.getElementById('exercisesContainer').innerHTML = html;
+            validateProgressCheckboxes(); 
+        }
+
+        function validateProgressCheckboxes() {
+            const checkboxes = document.querySelectorAll('.exercise-checkbox');
+            const actionBtn = document.getElementById('nextWeekActionBtn');
+            
+            let allChecked = true;
+            if(checkboxes.length === 0) allChecked = false;
+
+            checkboxes.forEach(cb => {
+                if(!cb.checked) allChecked = false;
+            });
+
+            let maxUnlockedWeek = userProgress[activeGoal] || 1;
+
+            if (allChecked) {
+                actionBtn.removeAttribute('disabled');
+                if (activeWeek < 4) {
+                    actionBtn.innerText = `Unlock Week ${activeWeek + 1} Now`;
+                } else {
+                    actionBtn.innerText = "Congratulations! Module Completed";
+                }
+            } else {
+                actionBtn.setAttribute('disabled', 'true');
+                if(activeWeek < maxUnlockedWeek) {
+                    actionBtn.innerText = "You have already cleared this week";
+                } else {
+                    actionBtn.innerText = "Complete All Exercises To Unlock Next Week";
+                }
+            }
+        }
+
+        function processWeekCompletion() {
+            let currentUnlocked = userProgress[activeGoal] || 1;
+            
+            if (activeWeek === currentUnlocked && activeWeek < 4) {
+                userProgress[activeGoal] = activeWeek + 1;
+                localStorage.setItem('aura_fitness_progress', JSON.stringify(userProgress));
+                
+                alert(`Awesome! Week ${activeWeek} completed successfully. Week ${activeWeek + 1} is now unlocked!`);
+                activeWeek++;
+            } else if (activeWeek === 4) {
+                alert("Incredible work! You have completed the entire 1-month fitness program for this goal!");
+            }
+
+            updateWeekTabsUI();
+            renderExercises();
+        }
+    </script>
+</body>
+</html>

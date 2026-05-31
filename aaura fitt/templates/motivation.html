@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { background: url('{{ url_for("static", filename="images/login_bg.jpg") }}') no-repeat center center fixed; background-size: cover; }
+        .glass-card { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(15px); border: 1px solid #4CAF50; border-radius: 20px; padding: 40px; text-align: center; color: white; margin-top: 100px; }
+    </style>
+</head>
+<body>
+    <div class="glass-card">
+        <h2>💡 AuraFit Wisdom</h2>
+        <h3 id="quote-text" style="font-style: italic;">"{{ quote }}"</h3>
+        <button onclick="window.location.reload()" class="btn">Next Motivation</button>
+    </div>
+    <script>
+    window.onload = function() {
+        alert("Daily AuraFit Tip: " + document.getElementById('quote-text').innerText);
+    };
+</script>
+</body>
+</html>

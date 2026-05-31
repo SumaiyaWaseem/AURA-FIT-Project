@@ -1,0 +1,172 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraFit | Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* This is the key part to bring your background back */
+        body {
+            /* Make sure the filename here matches your actual file in the images folder */
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                        url("{{ url_for('static', filename='images/login_bg.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auth-card {
+            background: rgba(20, 30, 20, 0.95) !important; /* Back to the dark professional look */
+            border: none !important;
+        }
+
+        /* Fixing the checkbox alignment for you */
+        .show-pass-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #ccc;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .show-pass-container input {
+            width: auto !important;
+            margin: 0 !important;
+            cursor: pointer;
+        }
+
+        #password-warning {
+            color: #ff4d4d;
+            font-size: 11px;
+            text-align: left;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<nav style="display: flex; justify-content: space-between; align-items: center; padding: 12px 60px; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(15px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(76, 175, 80, 0.3);">
+    
+    <div class="nav-brand">
+        <a href="/" style="display: flex; align-items: center; text-decoration: none; gap: 12px;">
+            <img src="/static/images/logo.png" alt="Logo" style="height: 45px; width: auto; filter: drop-shadow(0 0 5px rgba(76, 175, 80, 0.5));">
+            <span style="color: #4CAF50; font-size: 1.6rem; font-weight: 800; letter-spacing: 2px; font-family: 'Orbitron', sans-serif;">AURAFIT</span>
+        </a>
+    </div>
+
+    <div style="display: flex; gap: 35px; align-items: center;">
+        <a href="/" class="nav-icon-link" title="Home"><i class="fas fa-house"></i></a>
+        <a href="/#about" class="nav-icon-link" title="About Us"><i class="fas fa-circle-info"></i></a>
+        <a href="/#purpose" class="nav-icon-link" title="Our Purpose"><i class="fas fa-bullseye"></i></a>
+        <a href="/all_modules" class="nav-icon-link" title="Modules"><i class="fas fa-layer-group"></i></a>
+        <a href="/#reviews" class="nav-icon-link" title="Reviews"><i class="fas fa-star"></i></a>
+
+        <div style="display: flex; align-items: center; gap: 15px; margin-left: 15px; border-left: 1px solid #333; padding-left: 25px;">
+            {% if current_user.is_authenticated %}
+                <a href="/logout" class="auth-icon logout" title="Logout"><i class="fas fa-right-from-bracket"></i></a>
+            {% else %}
+                <a href="/login" class="nav-icon-link" title="Login"><i class="fas fa-user-lock"></i></a>
+                <a href="/signup" class="signup-btn-icon" title="Sign Up">
+                    <i class="fas fa-user-plus"></i> <span style="font-size: 0.8rem; margin-left: 5px;">JOIN</span>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* Custom Navbar Styling */
+    .nav-icon-link {
+        color: rgba(255,255,255,0.7);
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: 0.3s;
+        position: relative;
+    }
+    .nav-icon-link:hover {
+        color: #4CAF50;
+        transform: scale(1.1);
+    }
+    .signup-btn-icon {
+        background: #4CAF50;
+        color: white;
+        padding: 8px 18px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    .signup-btn-icon:hover {
+        background: #45a049;
+        box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+    }
+    .auth-icon.logout { color: #ff4d4d; font-size: 1.2rem; }
+</style>
+    <div class="auth-container" style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <div class="auth-card" style="padding: 40px; border-radius: 15px; width: 100%; max-width: 400px; text-align: center;">
+            <h2 style="color: #4CAF50; margin-bottom: 25px;">Create Account</h2>
+            
+            <form id="signupForm" method="POST">
+                <input type="text" name="username" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+
+                <!-- Gender Selection -->
+                <select name="gender" required style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #ccc; border: 1px solid rgba(255, 255, 255, 0.2);">
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+
+                <!-- Password with Strength Warning -->
+                <input type="password" id="password" name="password" placeholder="Create Password" required>
+                <p id="password-warning">⚠️ Password is weak (use 8+ characters)</p>
+
+                <!-- Show Password - Correctly Aligned -->
+                <div class="show-pass-container">
+                    <input type="checkbox" id="check" onclick="toggle()">
+                    <label for="check" style="cursor: pointer;">Show Password</label>
+                </div>
+
+                <button type="submit" class="btn-main" style="width: 100%; background: #2a6f40; border: none; padding: 12px; border-radius: 8px; color: white; font-weight: bold; cursor: pointer;">Sign Up</button>
+            </form>
+
+            <p style="margin-top: 20px; color: #bbb;">
+                Already a member? <br>
+                <a href="{{ url_for('login') }}" style="color: #4CAF50; text-decoration: none; font-weight: bold;">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password visibility
+        function toggle() {
+            var x = document.getElementById("password");
+            x.type = x.type === "password" ? "text" : "password";
+        }
+
+        // Strength Warning logic
+        document.getElementById("password").addEventListener("input", function() {
+            var warn = document.getElementById("password-warning");
+            if (this.value.length > 0 && this.value.length < 8) {
+                warn.style.display = "block";
+            } else {
+                warn.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>

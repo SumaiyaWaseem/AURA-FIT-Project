@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+                        url("/static/images/image/slide1.jpg");
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: white; font-family: 'Segoe UI', sans-serif;
+        }
+        .main-container { max-width: 1200px; margin: 50px auto; padding: 20px; }
+        .grid-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; }
+        .glass-card {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid rgba(76, 175, 80, 0.4);
+            border-radius: 20px; padding: 30px; backdrop-filter: blur(15px);
+        }
+        .pro-label { color: #4CAF50; font-size: 0.75rem; font-weight: 800; letter-spacing: 1.5px; display: block; margin-bottom: 8px; }
+        .pro-input { width: 90%; background: #000; border: 1px solid #333; padding: 12px; color: white; border-radius: 8px; margin-bottom: 20px; outline: none; }
+        .analyze-btn { width: 100%; background: #4CAF50; color: black; border: none; padding: 18px; border-radius: 12px; font-weight: 900; cursor: pointer; transition: 0.3s; }
+        .choice-btn { background: transparent; border: 2px solid #4CAF50; color: #4CAF50; padding: 15px 30px; border-radius: 30px; font-weight: bold; cursor: pointer; margin: 10px; transition: 0.3s; }
+        .choice-btn:hover { background: #4CAF50; color: black; }
+    </style>
+</head>
+<body>
+    <input type="hidden" id="userGender" value="{{ current_user_gender }}">
+    <div class="main-container">
+        <h1 style="border-left: 5px solid #4CAF50; padding-left: 15px;">BIO-METRIC ANALYSIS</h1>
+        <div class="grid-layout">
+            <div class="glass-card">
+                <h3>DATA INPUT</h3>
+                <label class="pro-label">AGE (YEARS)</label>
+                <input type="number" id="age" class="pro-input" placeholder="20">
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;"><label class="pro-label">HEIGHT (FT)</label><input type="number" id="ft" class="pro-input"></div>
+                    <div style="flex: 1;"><label class="pro-label">INCHES</label><input type="number" id="in" class="pro-input"></div>
+                </div>
+                <label class="pro-label">WEIGHT (KG)</label>
+                <input type="number" id="weight" class="pro-input">
+                <button onclick="runAnalysis()" class="analyze-btn">RUN SYSTEM ANALYSIS</button>
+            </div>
+            <div id="results-panel" class="glass-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                <div id="idle-msg">
+                    <i class="fas fa-fingerprint" style="font-size: 4rem; color: #4CAF50; opacity: 0.3;"></i>
+                    <h2 style="color: #555;">Waiting for user metrics...</h2>
+                </div>
+                <div id="active-data" style="display: none; width: 100%;">
+                    <div style="display: flex; justify-content: space-around; margin-bottom: 20px;">
+                        <div><p class="pro-label">BMI SCORE</p><h1 id="bmi-val" style="font-size: 3.5rem; color: #4CAF50; margin: 0;">--</h1></div>
+                        <div><p class="pro-label">STATUS</p><h2 id="bmi-status" style="margin: 0; padding-top: 15px;">--</h2></div>
+                    </div>
+                    <div style="background: rgba(76, 175, 80, 0.1); padding: 20px; border-radius: 15px; border: 1px solid rgba(76, 175, 80, 0.2); margin: 20px 0;"><p id="ai-msg" style="color: #ddd; line-height: 1.6;"></p></div>
+                    <p style="font-weight: bold;">CHOOSE YOUR MODULE:</p>
+                    <button onclick="goTo('nutrition')" class="choice-btn">OPEN DIET PLAN</button>
+                    <button onclick="goTo('exercise')" class="choice-btn">OPEN EXERCISE GUIDE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    function runAnalysis() {
+        const w = parseFloat(document.getElementById('weight').value);
+        const ft = parseFloat(document.getElementById('ft').value);
+        const inch = parseFloat(document.getElementById('in').value) || 0;
+        const gender = document.getElementById('userGender').value;
+        const totalMeters = ((ft * 12) + inch) * 0.0254;
+        if (w > 0 && totalMeters > 0) {
+            const bmi = (w / (totalMeters * totalMeters)).toFixed(1);
+            let status = (bmi < 18.5) ? "UNDERWEIGHT" : (bmi < 25) ? "OPTIMAL" : "OVERWEIGHT";
+            document.getElementById('idle-msg').style.display = "none";
+            document.getElementById('active-data').style.display = "block";
+            document.getElementById('bmi-val').innerText = bmi;
+            document.getElementById('bmi-status').innerText = status;
+            document.getElementById('ai-msg').innerText = `Analysis complete for ${gender.toUpperCase()} executive. Biometric synchronization successful.`;
+        }
+    }
+    function goTo(mod) { window.location.href = "/module/" + mod; }
+    </script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+:root {
+    --primary-color: #2a6f40; /* Nature Green */
+    --accent-color: #4f8ab1;  /* Sky Blue */
+    --text-dark: #4a4a4a;    /* Earth Brown */
+    --bg-light: #fdfaf5;     /* Sand Beige */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* Auth Pages Style */
+.auth-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.auth-container h2 { color: var(--primary-color); }
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.btn-main {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-secondary { background-color: var(--accent-color); }
+
+/* Hero Section */
+.hero {
+    /* Picture ko background mein lagane ke liye */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+                      url('../images/yoga.jpg'); 
+    background-size: cover;      /* Puri screen cover karne ke liye */
+    background-position: center; /* Picture ko center mein rakhne ke liye */
+    height: 90vh;                /* Screen ki height ka 90% */
+    display: flex;
+    justify-content: center;     /* Horizontal center */
+    align-items: center;         /* Vertical center */
+    text-align: center;          /* Text ko beech mein karne ke liye */
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    color: #2a6f40;             /* Nature Green font color */
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    color: #4a4a4a;
+    margin-bottom: 30px;
+}
+/* --- Auth Pages Background (Login & Signup) --- */
+/* Puray page ka background */
+.auth-page-wrapper {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                      url('../images/login_bg.jpg'); /* Path check karein */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh; /* Is se pic puri screen par dikhegi */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card ko center mein rakhne ke liye */
+/* Card ko center mein rakhne ke liye */
+.auth-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Naya Dark Glassmorphism Card */
+/* Pichla white background bilkul khatam karne ke liye */
+.auth-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 !important; /* White space khatam karne ke liye */
+    background: transparent !important; /* Background hatane ke liye */
+}
+
+/* Dark Box jo background se match karega */
+.auth-card {
+    background: rgba(20, 30, 20, 0.92) !important; /* Dark Greenish Black shade */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    color: white;
+    border: none !important; /* White border remove karne ke liye */
+}
+
+/* Naya Navbar Design */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; background: rgba(0, 0, 0, 0.95);
+    position: fixed; width: 100%; top: 0; z-index: 1000;
+    border-bottom: 1px solid #4CAF50;
+}
+
+.logo { color: #4CAF50; font-size: 26px; font-weight: bold; text-decoration: none; }
+
+.nav-links { display: flex; list-style: none; gap: 30px; }
+.nav-links li { position: relative; text-align: center; }
+
+.nav-links a { color: #fff; font-size: 22px; text-decoration: none; transition: 0.3s; }
+.nav-links a:hover { color: #4CAF50; }
+
+/* Hover par niche text dikhane ke liye */
+.nav-links li::after {
+    content: attr(data-tagline); position: absolute; bottom: -20px; left: 50%;
+    transform: translateX(-50%); font-size: 10px; color: #4CAF50; opacity: 0;
+    white-space: nowrap; transition: 0.3s; text-transform: uppercase;
+}
+.nav-links li:hover::after { opacity: 1; bottom: -15px; }
+
+.nav-auth { display: flex; align-items: center; gap: 20px; }
+.login-text { color: white; text-decoration: none; font-weight: 500; }
+.signup-btn { 
+    background: #4CAF50; color: white; padding: 10px 25px; 
+    border-radius: 25px; text-decoration: none; font-weight: bold; 
+}
+/* Modules Section Styling */
+.modules-section {
+    padding: 80px 5%;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 32px;
+    color: #2a6f40;
+    margin-bottom: 50px;
+    font-weight: bold;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.module-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.module-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(42, 111, 64, 0.15);
+}
+
+.module-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.module-card h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.module-card p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+}
+/* Review Section Design */
+.reviews-section {
+    padding: 80px 5%;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.review-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.review-card {
+    background: #f0fdf4;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 320px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-top: 4px solid #2a6f40;
+}
+
+.review-card p {
+    font-style: italic;
+    color: #444;
+    line-height: 1.6;
+}
+
+.review-card h4 {
+    margin-top: 15px;
+    color: #2a6f40;
+    font-size: 18px;
+}
+
+/* Navbar links adjustment for more items */
+.nav-links {
+    gap: 15px;
+}
+
+.nav-links a {
+    font-size: 14px !important;
+    text-transform: capitalize;
+}
+/* Gender Dropdown Styling */
+.auth-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-input option {
+    background: #1a1a1a; /* Dropdown ke options dark hon */
+    color: white;
+}
+
+/* Password Eye Button */
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field input {
+    width: 100%;
+    padding-right: 40px; /* Eye icon ke liye jagah */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #ccc;
+}
+/* 1. Sab sections ke liye common properties */
+.full-section {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Is se background images apni jagah rahengi (Parallax effect) */
+}
+
+/* 2. Har section ke liye alag background image */
+#home {
+    background-image: url('../images/image/login_bg.jpg');
+}
+
+#about {
+    background-image: url('../images/image/yoga.jpg');
+}
+
+#purpose {
+    background-image: url('../images/image/slide1.jpg');
+}
+
+#modules {
+    background-image: url('../images/image/slide2.jpg');
+}
+
+#reviews {
+    background-image: url('../images/image/slide3.jpg');
+}
+
+/* 3. Text ko clear dikhane ke liye halka sa overlay (Optional) */
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* Isay 0.0 kar den agar aapko bilkul blackness nahi chahiye */
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+.module-card:hover {
+    transform: scale(1.05);
+    background: rgba(76, 175, 80, 0.1) !important;
+    border: 1px solid #4CAF50 !important;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.2);
+}
+
+.module-card h3 {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Responsive Grid: Laptop par 3, Tablet par 2, Mobile par 1 box */
+@media (max-width: 1024px) {
+    .modules-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 600px) {
+    .modules-grid { grid-template-columns: 1fr !important; }
+}
+/* Premium Glassmorphism Background */
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    background-attachment: fixed;
+    color: black;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 30px;
+    transition: all 0.4s ease;
+    animation: fadeIn 1s ease-in; /* Animation yahan hai */
+}
+
+/* Hover Animation */
+.glass-card:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 255, 150, 0.2);
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Button Pulse Effect */
+.btn-pulse {
+    background: #00ff9d;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(0, 255, 157, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 157, 0); }
+}
+/* Dashboard Card Styling */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    width: 80%;
+    margin: 50px auto;
+    color: white;
+    text-align: center;
+}
+
+/* Button Styling */
+.btn {
+    background: #4CAF50;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #45a049;
+}

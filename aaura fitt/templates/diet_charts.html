@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('{{ url_for("static", filename="images/slide1.jpg") }}'); 
+               background-size: cover; color: white; font-family: sans-serif; }
+        .grid-container { width: 90%; margin: 30px auto; display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+        .glass-card { background: rgba(0,0,0,0.7); backdrop-filter: blur(15px); padding: 25px; border-radius: 20px; border: 1px solid #4CAF50; }
+        .green-text { color: #4CAF50; }
+        input, select, textarea { width: 100%; padding: 12px; margin: 10px 0; background: #111; color: white; border: 1px solid #4CAF50; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="grid-container">
+    <div class="glass-card">
+        <h3 class="green-text">🤖 AI Meal Space Planning</h3>
+        <form method="POST">
+            <select name="goal">
+                <option value="weight_loss">Weight Loss Plan</option>
+                <option value="muscle_gain">Muscle Gain Plan</option>
+            </select>
+            <textarea name="concerns" placeholder="Health concerns? (e.g. Diabetes, Bloating)"></textarea>
+            <button type="submit" style="background:#4CAF50; color:black; font-weight:bold; width:100%; padding:12px; border:none; border-radius:10px; cursor:pointer;">Generate Plan</button>
+        </form>
+    </div>
+
+    <div>
+        <div class="glass-card" style="margin-bottom: 20px;">
+            <h3 class="green-text">🔄 Nutrient Sync</h3>
+            <p>Your current activity level sync status: <strong>Active</strong></p>
+            <div style="background: rgba(76, 175, 80, 0.2); padding: 15px; border-radius: 10px;">
+                Macros Remaining: <span class="green-text" style="font-size:1.5rem; font-weight:bold;">1200 kcal</span>
+            </div>
+        </div>
+
+        <div class="glass-card">
+    <h3 class="green-text">📊 Custom Diet Charts (Complete Meal Plan)</h3>
+    
+    {% if diet_plans %}
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px;">
+            {% for plan_name, plan_details in diet_plans.items() %}
+                <div style="background: rgba(0,0,0,0.6); padding: 20px; border-radius: 15px; border: 1px solid #4CAF50;">
+                    <h4 class="green-text" style="margin-bottom: 15px; border-bottom: 1px solid #4CAF50;">{{ plan_name }}</h4>
+                    <p style="font-size: 0.85rem; color: #fff; line-height: 1.8;">
+                        {% set meals = plan_details.split('|') %}
+                        {% for meal in meals %}
+                            <div style="padding: 5px 0; border-bottom: 1px dashed #333;">{{ meal }}</div>
+                        {% endfor %}
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 30px; color: #888;">
+            <p>Form submit karein taake aapka AI Meal Plan generate ho sake.</p>
+        </div>
+    {% endif %}
+</div>
+</div>
+
+</body>
+</html>
